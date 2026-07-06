@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — Like Girly Stuffs</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="shop">
+
+<div id="navbar" class="navbar"></div>
+
+<main class="wrap page-pad">
+  <div class="eyebrow">Full collection</div>
+  <h1 class="page-title">Shop everything</h1>
+
+  <div class="filters-row">
+    <div class="chip-group" id="chipGroup"></div>
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass" style="color:var(--gray);font-size:13px;"></i>
+      <input type="text" id="searchInput" placeholder="Search products...">
+    </div>
+  </div>
+
+  <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--gray);margin-bottom:18px;" id="resultCount"></div>
+
+  <div class="product-grid" id="productGrid" style="margin-top:0;"></div>
+</main>
+
+<div id="footer" class="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  let categoryFilter = qs("category") || "all";
+  let searchTerm = "";
+  let allProducts = [];
+
+  function buildChips() {
+    const chipGroup = document.getElementById("chipGroup");
+    const cats = [{ id: "all", name: "All" }, ...CATEGORIES];
+    chipGroup.innerHTML = cats.map((c) =>
+      `<span class="chip ${categoryFilter === c.id ? "active" : ""}" data-cat="${c.id}">${c.name}</span>`
+    ).join("");
+    chipGroup.querySelectorAll(".chip").forEach((el) => {
+      el.addEventListener("click", () => {
+        categoryFilter = el.dataset.cat;
+        buildChips();
+        renderProducts();
+      });
+    });
+  }
+
+  function renderProducts() {
+    const filtered = allProducts.filter((p) => {
+      const catOk = categoryFilter === "all" || p.category === categoryFilter;
+      const searchOk = p.name.toLowerCase().includes(searchTerm.toLowerCase());
+      return catOk && searchOk;
+    });
+    document.getElementById("resultCount").textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+    const grid = document.getElementById("productGrid");
+    if (filtered.length === 0) {
+      grid.style.display = "block";
+      grid.innerHTML = emptyStateHtml("fa-solid fa-magnifying-glass", "Nothing matches yet", "Try a different search term or clear your filters.");
+    } else {
+      grid.style.display = "grid";
+      grid.innerHTML = filtered.map(productCardHtml).join("");
+    }
+  }
+
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    searchTerm = e.target.value;
+    renderProducts();
+  });
+
+  (async () => {
+    await Store.init();
+    allProducts = Store.getProducts();
+    buildChips();
+    renderProducts();
+  })();
+</script>
+</body>
+</html>

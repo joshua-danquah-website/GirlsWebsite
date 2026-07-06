@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Bag — Like Girly Stuffs</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="cart">
+
+<div id="navbar" class="navbar"></div>
+
+<main class="wrap-narrow page-pad" id="pageContent"></main>
+
+<div id="footer" class="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  function render() {
+    const items = Store.cartItemsWithProducts();
+    const content = document.getElementById("pageContent");
+
+    if (items.length === 0) {
+      content.innerHTML = `
+        <div style="max-width:700px;margin:0 auto;">
+          ${emptyStateHtml("fa-solid fa-bag-shopping", "Your bag is empty", "Add a few favorites and they'll show up here.",
+            `<a href="shop.html" class="btn btn-primary">Browse the shop</a>`)}
+        </div>
+      `;
+      return;
+    }
+
+    const subtotal = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+    const shipping = subtotal > 60 || subtotal === 0 ? 0 : 6;
+    const total = subtotal + shipping;
+
+    content.innerHTML = `
+      <div class="eyebrow">Step 1 of 2</div>
+      <h1 class="page-title">Your bag</h1>
+      <div class="grid-2-cart">
+        <div style="display:flex;flex-direction:column;gap:16px;" id="itemsList"></div>
+        <div class="summary-box">
+          <div style="font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--ink);margin-bottom:18px;">Order summary</div>
+          <div class="summary-row"><span>Subtotal</span><span class="val">${money(subtotal)}</span></div>
+          <div class="summary-row"><span>Shipping</span><span class="val">${shipping === 0 ? "Free" : money(shipping)}</span></div>
+          <div class="hr"></div>
+          <div class="summary-row bold"><span>Total</span><span class="val">${money(total)}</span></div>
+          <a href="checkout.html" class="btn btn-primary btn-block" style="margin-top:18px;">Proceed to checkout <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    `;
+
+    const list = document.getElementById("itemsList");
+    list.innerHTML = items.map((i) => {
+      const variant = (i.product.variants || []).find((v) => v.name === i.variantName);
+      const hex = variant ? variant.hex : "#A8214D";
+      return `
+        <div class="related-cart-item">
+          <div class="related-thumb ${hasPhotoFor(i.product, variant) ? "tag-image-photo" : ""}" style="background:linear-gradient(145deg, ${shadeColor(hex, 10)}, ${shadeColor(hex, -25)});color:${hex}">
+            ${mediaMarkup(i.product, variant)}
+          </div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;gap:10px;">
+              <div style="font-family:var(--font-display);font-weight:600;font-size:16px;color:var(--ink);">${i.product.name}</div>
+              <div style="font-family:var(--font-mono);font-size:14px;color:var(--berry);font-weight:700;">${money(i.product.price * i.qty)}</div>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--gray);margin-top:4px;">
+              ${i.variantName ? `Color ${i.variantName}` : ""}${i.variantName && i.size ? " &middot; " : ""}${i.size ? `Size ${i.size}` : ""}
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;">
+              <div class="qty-control">
+                <button data-action="minus" data-id="${i.productId}" data-size="${i.size || ""}" data-variant="${i.variantName || ""}"><i class="fa-solid fa-minus" style="font-size:11px;"></i></button>
+                <span>${i.qty}</span>
+                <button data-action="plus" data-id="${i.productId}" data-size="${i.size || ""}" data-variant="${i.variantName || ""}"><i class="fa-solid fa-plus" style="font-size:11px;"></i></button>
+              </div>
+              <button data-action="remove" data-id="${i.productId}" data-size="${i.size || ""}" data-variant="${i.variantName || ""}" style="background:none;border:none;cursor:pointer;color:var(--gray);display:flex;align-items:center;gap:4px;font-family:var(--font-body);font-size:12.5px;">
+                <i class="fa-solid fa-trash" style="font-size:12px;"></i> Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    list.querySelectorAll("[data-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        const size = btn.dataset.size || null;
+        const variantName = btn.dataset.variant || null;
+        const item = items.find((i) => String(i.productId) === String(id) && (i.size || "") === (size || "") && (i.variantName || "") === (variantName || ""));
+        if (btn.dataset.action === "plus") Store.updateCartQty(id, size, variantName, item.qty + 1);
+        if (btn.dataset.action === "minus") Store.updateCartQty(id, size, variantName, Math.max(1, item.qty - 1));
+        if (btn.dataset.action === "remove") Store.removeFromCart(id, size, variantName);
+        renderNavbar();
+        render();
+      });
+    });
+  }
+
+  (async () => {
+    await Store.init();
+    render();
+  })();
+</script>
+</body>
+</html>

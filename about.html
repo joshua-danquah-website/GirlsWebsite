@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Like Girly Stuffs</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="about">
+
+<div id="navbar" class="navbar"></div>
+
+<main class="wrap-narrow" style="padding:60px 20px 90px;">
+  <div class="eyebrow">About us</div>
+  <h1 style="font-family:var(--font-display);font-size:40px;color:var(--ink);margin:10px 0 24px;max-width:640px;">
+    We started with one drawer of hand-picked favorites.
+  </h1>
+  <p style="font-family:var(--font-body);font-size:15.5px;color:#5B4A50;line-height:1.75;max-width:620px;">
+    Like Girly Stuffs began as a small idea: build the online shop we wished existed — one place for the
+    clothing, shoes, bags, accessories, and beauty picks we actually reach for. Every product on this site
+    is chosen for how it fits into a real week, not just a photoshoot.
+  </p>
+  <p style="font-family:var(--font-body);font-size:15.5px;color:#5B4A50;line-height:1.75;max-width:620px;margin-top:16px;">
+    This platform is built as an academic project demonstrating a complete e-commerce experience —
+    from browsing and search to checkout, order tracking, and an administrator dashboard for managing
+    the store day to day.
+  </p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px;" id="valueGrid">
+    <div class="value-card"><h3>Curated, not endless</h3><p>A tight edit beats an overwhelming catalog. Every item earns its place.</p></div>
+    <div class="value-card"><h3>Made to be worn</h3><p>Comfort and durability matter as much as how something photographs.</p></div>
+    <div class="value-card"><h3>Built with care</h3><p>From checkout to delivery, every step is designed to feel simple.</p></div>
+  </div>
+</main>
+
+<div id="footer" class="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<style>
+  @media (max-width:760px){ #valueGrid{ grid-template-columns:1fr !important; } }
+</style>
+</body>
+</html>

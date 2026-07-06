@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed — Like Girly Stuffs</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="confirmation">
+
+<div id="navbar" class="navbar"></div>
+
+<main class="wrap-tight page-pad" id="pageContent" style="text-align:center;max-width:560px;"></main>
+
+<div id="footer" class="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  const raw = localStorage.getItem("lgs_last_order");
+  const order = raw ? JSON.parse(raw) : null;
+  const content = document.getElementById("pageContent");
+
+  if (!order) {
+    content.innerHTML = emptyStateHtml("fa-solid fa-box", "No order found", "Place an order to see confirmation here.",
+      `<a href="shop.html" class="btn btn-primary">Shop now</a>`);
+  } else {
+    content.innerHTML = `
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--berry);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+        <i class="fa-solid fa-check" style="color:var(--paper);font-size:26px;"></i>
+      </div>
+      <h1 style="font-family:var(--font-display);font-size:30px;color:var(--ink);margin-bottom:8px;">Order confirmed</h1>
+      <p style="font-family:var(--font-body);font-size:14px;color:var(--gray);margin-bottom:24px;">
+        Thank you, ${order.name}. A confirmation has been "sent" to ${order.email}.
+      </p>
+      <div class="card" style="text-align:left;">
+        <div class="summary-row"><span>Order number</span><span class="val">${order.id}</span></div>
+        <div class="summary-row"><span>Delivering to</span><span class="val">${order.address}, ${order.city}</span></div>
+        <div class="summary-row"><span>Status</span><span class="val">${order.status}</span></div>
+        <div class="hr"></div>
+        <div class="summary-row bold"><span>Total paid</span><span class="val">${money(order.total)}</span></div>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap;">
+        <a href="orders.html" class="btn btn-outline">View order history</a>
+        <a href="shop.html" class="btn btn-primary">Continue shopping</a>
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>

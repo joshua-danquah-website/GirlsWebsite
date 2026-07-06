@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — Like Girly Stuffs</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="profile">
+
+<div id="navbar" class="navbar"></div>
+
+<main class="wrap-tight page-pad" id="pageContent"></main>
+
+<div id="footer" class="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  const user = Store.getUser();
+  const content = document.getElementById("pageContent");
+
+  if (!user) {
+    content.innerHTML = emptyStateHtml("fa-regular fa-user", "You're not logged in", "Log in to view and manage your profile.",
+      `<a href="login.html" class="btn btn-primary">Log in</a>`);
+  } else {
+    const myOrders = Store.getOrders().filter((o) => o.email === user.email);
+    content.innerHTML = `
+      <div class="eyebrow">My account</div>
+      <h1 class="page-title">Hi, ${user.name}</h1>
+
+      <div style="display:flex;gap:12px;margin-bottom:30px;flex-wrap:wrap;">
+        <a href="orders.html" class="btn btn-outline"><i class="fa-solid fa-box"></i> Order history (${myOrders.length})</a>
+        <button class="btn btn-ghost" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+      </div>
+
+      <div class="section-title"><i class="fa-regular fa-user"></i> Profile details</div>
+      <div class="form-row"><label>Full name</label><input id="fName" value="${user.name}"></div>
+      <div class="form-row"><label>Email</label><input id="fEmail" value="${user.email}"></div>
+      <button class="btn btn-primary" id="saveBtn"><i class="fa-solid fa-pen"></i> Save changes</button>
+    `;
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      Store.logout();
+      window.location.href = "index.html";
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const name = document.getElementById("fName").value.trim();
+      const email = document.getElementById("fEmail").value.trim();
+      Store.setUser({ name, email });
+      const btn = document.getElementById("saveBtn");
+      btn.innerHTML = `<i class="fa-solid fa-check"></i> Saved`;
+      setTimeout(() => { btn.innerHTML = `<i class="fa-solid fa-pen"></i> Save changes`; }, 1500);
+    });
+  }
+</script>
+</body>
+</html>

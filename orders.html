@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order History — Like Girly Stuffs</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="orders">
+
+<div id="navbar" class="navbar"></div>
+
+<main class="wrap-narrow page-pad" id="pageContent"></main>
+
+<div id="footer" class="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  const user = Store.getUser();
+  const allOrders = Store.getOrders();
+  const myOrders = user ? allOrders.filter((o) => o.email === user.email) : allOrders;
+  const content = document.getElementById("pageContent");
+
+  let html = `
+    <div class="eyebrow">Track &amp; review</div>
+    <h1 class="page-title">Order history</h1>
+  `;
+
+  if (myOrders.length === 0) {
+    html += emptyStateHtml("fa-solid fa-box", "No orders yet", "Your placed orders will appear here.",
+      `<a href="shop.html" class="btn btn-primary">Start shopping</a>`);
+  } else {
+    html += `<div style="display:flex;flex-direction:column;gap:14px;">`;
+    myOrders.forEach((o) => {
+      html += `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:12.5px;color:var(--gray);">${o.id}</div>
+              <div style="font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--ink);margin-top:2px;">
+                ${o.items.length} item${o.items.length !== 1 ? "s" : ""} &middot; ${money(o.total)}
+              </div>
+            </div>
+            ${badgeHtml(o.status)}
+          </div>
+          <div style="font-family:var(--font-body);font-size:12.5px;color:var(--gray);margin-top:8px;">Delivering to ${o.address}, ${o.city}</div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  }
+
+  content.innerHTML = html;
+</script>
+</body>
+</html>

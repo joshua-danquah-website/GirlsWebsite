@@ -1,0 +1,449 @@
+[
+  {
+    "id": 1,
+    "name": "Rosetta Wrap Dress",
+    "category": "clothing",
+    "price": 68,
+    "rating": 4.8,
+    "reviews": 124,
+    "tag": "Bestseller",
+    "desc": "A fluid midi wrap dress cut from soft crepe, finished with a self-tie sash and a flattering V neckline. Made for everything from brunch to golden-hour dinners.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "variants": [
+      {
+        "name": "Royal Blue",
+        "hex": "#2E3192",
+        "stock": 14,
+        "image": "images/products/wrap-dress-royal-blue.jpg"
+      },
+      {
+        "name": "Ivory Tassel",
+        "hex": "#F3EFE6",
+        "stock": 6,
+        "image": "images/products/wrap-dress-ivory-tassel.jpg"
+      },
+      {
+        "name": "Palm Print",
+        "hex": "#1B2331",
+        "stock": 9,
+        "image": "images/products/wrap-dress-palm-print.jpg"
+      },
+      {
+        "name": "Emerald",
+        "hex": "#0F7A3D",
+        "stock": 11,
+        "image": "images/products/wrap-dress-emerald.jpg"
+      },
+      {
+        "name": "Black",
+        "hex": "#161616",
+        "stock": 0,
+        "image": "images/products/wrap-dress-black.jpg"
+      },
+      {
+        "name": "Wave Print",
+        "hex": "#D94F70",
+        "stock": 7,
+        "image": "images/products/wrap-dress-wave-print.jpg"
+      },
+      {
+        "name": "Floral Purple",
+        "hex": "#4B1F3D",
+        "stock": 4,
+        "image": "images/products/wrap-dress-floral-purple.jpg"
+      },
+      {
+        "name": "Floral Blue",
+        "hex": "#8FA6BE",
+        "stock": 13,
+        "image": "images/products/wrap-dress-floral-blue.jpg"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Aria Satin Blouse",
+    "category": "clothing",
+    "price": 42,
+    "rating": 4.6,
+    "reviews": 87,
+    "tag": "New",
+    "desc": "Liquid satin blouse with a relaxed drape and mother-of-pearl buttons. Layers effortlessly under blazers or worn alone with tailored trousers.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "variants": [
+      {
+        "name": "Ivory",
+        "hex": "#F1E7DE",
+        "stock": 22
+      },
+      {
+        "name": "Berry",
+        "hex": "#A8214D",
+        "stock": 9
+      },
+      {
+        "name": "Black",
+        "hex": "#241119",
+        "stock": 3
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Meadow Pleated Skirt",
+    "category": "clothing",
+    "price": 54,
+    "rating": 4.5,
+    "reviews": 63,
+    "tag": null,
+    "desc": "Sun-ray pleats in a lightweight georgette that move with every step. An elasticated waist keeps it comfortable from desk to dinner.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "variants": [
+      {
+        "name": "Sage",
+        "hex": "#8B9A7C",
+        "stock": 17
+      },
+      {
+        "name": "Blush",
+        "hex": "#E8B9C4",
+        "stock": 11
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Coraline Block Heels",
+    "category": "shoes",
+    "price": 76,
+    "rating": 4.7,
+    "reviews": 156,
+    "tag": "Bestseller",
+    "desc": "A 7cm block heel with a cushioned footbed, built for dance floors and long days alike. Comes in a soft vegan-leather finish.",
+    "sizes": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "variants": [
+      {
+        "name": "Black",
+        "hex": "#241119",
+        "stock": 19
+      },
+      {
+        "name": "Nude",
+        "hex": "#D8B49A",
+        "stock": 8
+      },
+      {
+        "name": "Gold",
+        "hex": "#C9A15E",
+        "stock": 2
+      }
+    ],
+    "image": "images/products/coraline-block-heels.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Willow Ballet Flats",
+    "category": "shoes",
+    "price": 48,
+    "rating": 4.9,
+    "reviews": 210,
+    "tag": "Bestseller",
+    "desc": "The everyday flat, reimagined: a rounded toe, elasticated topline, and a featherweight sole that folds flat for travel.",
+    "sizes": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "variants": [
+      {
+        "name": "Black",
+        "hex": "#241119",
+        "stock": 31
+      },
+      {
+        "name": "Nude",
+        "hex": "#D8B49A",
+        "stock": 26
+      },
+      {
+        "name": "Berry",
+        "hex": "#A8214D",
+        "stock": 5
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Sundrop Platform Sandals",
+    "category": "shoes",
+    "price": 64,
+    "rating": 4.4,
+    "reviews": 41,
+    "tag": "New",
+    "desc": "Woven raffia straps on a 3cm platform sole \u2014 the warm-weather staple that pairs with everything from denim to linen.",
+    "sizes": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "variants": [
+      {
+        "name": "Natural",
+        "hex": "#D8B49A",
+        "stock": 12
+      },
+      {
+        "name": "Black",
+        "hex": "#241119",
+        "stock": 0
+      }
+    ],
+    "image": "images/products/sundrop-platform-sandals.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Camille Quilted Crossbody",
+    "category": "bags",
+    "price": 58,
+    "rating": 4.6,
+    "reviews": 98,
+    "tag": null,
+    "desc": "A compact quilted crossbody with a signature chain strap. Fits your phone, cards, and the essentials \u2014 nothing more, nothing less.",
+    "sizes": null,
+    "variants": [
+      {
+        "name": "Blush",
+        "hex": "#E8B9C4",
+        "stock": 15
+      },
+      {
+        "name": "Black",
+        "hex": "#241119",
+        "stock": 20
+      },
+      {
+        "name": "Tan",
+        "hex": "#B98D63",
+        "stock": 4
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Odette Structured Tote",
+    "category": "bags",
+    "price": 72,
+    "rating": 4.8,
+    "reviews": 132,
+    "tag": "Bestseller",
+    "desc": "A structured work tote with a padded laptop sleeve and a secret zip pocket. Built to go from the office to the weekend.",
+    "sizes": null,
+    "variants": [
+      {
+        "name": "Tan",
+        "hex": "#B98D63",
+        "stock": 18
+      },
+      {
+        "name": "Black",
+        "hex": "#241119",
+        "stock": 13
+      }
+    ],
+    "image": "images/products/odette-structured-tote.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Pixie Mini Backpack",
+    "category": "bags",
+    "price": 46,
+    "rating": 4.3,
+    "reviews": 54,
+    "tag": "New",
+    "desc": "A mini backpack with a maxi personality \u2014 adjustable straps, a soft pebbled finish, and just enough room for a night out.",
+    "sizes": null,
+    "variants": [
+      {
+        "name": "Blush",
+        "hex": "#E8B9C4",
+        "stock": 9
+      },
+      {
+        "name": "Berry",
+        "hex": "#A8214D",
+        "stock": 1
+      }
+    ],
+    "image": "images/products/pixie-mini-backpack.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Lumen Hoop Earrings",
+    "category": "accessories",
+    "price": 28,
+    "rating": 4.7,
+    "reviews": 76,
+    "tag": null,
+    "desc": "Hand-polished brass hoops with a warm gold-tone finish. Lightweight enough for all-day wear.",
+    "sizes": null,
+    "variants": [
+      {
+        "name": "Gold",
+        "hex": "#C9A15E",
+        "stock": 40
+      },
+      {
+        "name": "Silver",
+        "hex": "#C7C7C9",
+        "stock": 25
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Marlowe Silk Scarf",
+    "category": "accessories",
+    "price": 34,
+    "rating": 4.5,
+    "reviews": 39,
+    "tag": "New",
+    "desc": "A hand-rolled silk square in a hand-painted floral print \u2014 tie it on a bag, your hair, or your neck.",
+    "sizes": null,
+    "variants": [
+      {
+        "name": "Berry",
+        "hex": "#A8214D",
+        "stock": 10
+      },
+      {
+        "name": "Sage",
+        "hex": "#8B9A7C",
+        "stock": 7
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Estelle Layered Necklace",
+    "category": "accessories",
+    "price": 32,
+    "rating": 4.6,
+    "reviews": 61,
+    "tag": null,
+    "desc": "Three delicate chains layered to one clasp, so you get the look without the tangle. Tarnish-resistant plating.",
+    "sizes": null,
+    "variants": [
+      {
+        "name": "Gold",
+        "hex": "#C9A15E",
+        "stock": 33
+      },
+      {
+        "name": "Silver",
+        "hex": "#C7C7C9",
+        "stock": 0
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Bloom Tinted Lip Oil",
+    "category": "beauty",
+    "price": 18,
+    "rating": 4.9,
+    "reviews": 301,
+    "tag": "Bestseller",
+    "desc": "A glossy, buildable tint infused with jojoba oil. Wears like a balm, looks like a gloss, feels like nothing at all.",
+    "sizes": null,
+    "variants": [
+      {
+        "name": "Rosewood",
+        "hex": "#A8214D",
+        "stock": 50
+      },
+      {
+        "name": "Coral",
+        "hex": "#E8785A",
+        "stock": 37
+      },
+      {
+        "name": "Nude",
+        "hex": "#D8B49A",
+        "stock": 6
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Velvet Blush Duo",
+    "category": "beauty",
+    "price": 24,
+    "rating": 4.6,
+    "reviews": 88,
+    "tag": null,
+    "desc": "Two blendable cream shades in one compact \u2014 a rosy flush for cheeks and a soft wash of color for lids.",
+    "sizes": null,
+    "variants": [
+      {
+        "name": "Peony",
+        "hex": "#E8B9C4",
+        "stock": 21
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#C9714E",
+        "stock": 14
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Dew Glow Highlighter",
+    "category": "beauty",
+    "price": 22,
+    "rating": 4.7,
+    "reviews": 112,
+    "tag": "New",
+    "desc": "A weightless, second-skin highlighter that catches the light without the glitter. One swipe, endless glow.",
+    "sizes": null,
+    "variants": [
+      {
+        "name": "Champagne",
+        "hex": "#C9A15E",
+        "stock": 28
+      },
+      {
+        "name": "Rose",
+        "hex": "#E8B9C4",
+        "stock": 3
+      }
+    ]
+  }
+]

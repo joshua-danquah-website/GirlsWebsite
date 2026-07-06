@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — Like Girly Stuffs</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="contact">
+
+<div id="navbar" class="navbar"></div>
+
+<main class="wrap-narrow" style="padding:50px 20px 90px;">
+  <div class="eyebrow">We'd love to hear from you</div>
+  <h1 class="page-title">Contact us</h1>
+
+  <div class="grid-2">
+    <div id="formArea">
+      <div class="form-row"><label>Name</label><input id="fName"></div>
+      <div class="form-row"><label>Email</label><input id="fEmail"></div>
+      <div class="form-row"><label>Message</label><textarea id="fMessage"></textarea></div>
+      <button class="btn btn-primary" id="sendBtn"><i class="fa-regular fa-envelope"></i> Send message</button>
+    </div>
+    <div>
+      <div class="contact-info-row">
+        <div class="contact-info-circle"><i class="fa-regular fa-envelope"></i></div>
+        <div><div style="font-family:var(--font-body);font-weight:700;font-size:13.5px;color:var(--ink);">Email</div><div style="font-family:var(--font-body);font-size:13.5px;color:var(--gray);">hello@likegirlystuffs.com</div></div>
+      </div>
+      <div class="contact-info-row">
+        <div class="contact-info-circle"><i class="fa-solid fa-phone"></i></div>
+        <div><div style="font-family:var(--font-body);font-weight:700;font-size:13.5px;color:var(--ink);">Phone</div><div style="font-family:var(--font-body);font-size:13.5px;color:var(--gray);">+233 55 000 1234</div></div>
+      </div>
+      <div class="contact-info-row">
+        <div class="contact-info-circle"><i class="fa-solid fa-location-dot"></i></div>
+        <div><div style="font-family:var(--font-body);font-weight:700;font-size:13.5px;color:var(--ink);">Studio</div><div style="font-family:var(--font-body);font-size:13.5px;color:var(--gray);">Accra, Ghana</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer" class="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  document.getElementById("sendBtn").addEventListener("click", () => {
+    const name = document.getElementById("fName").value.trim();
+    const email = document.getElementById("fEmail").value.trim();
+    const message = document.getElementById("fMessage").value.trim();
+    if (!name || !email || !message) return;
+    document.getElementById("formArea").innerHTML = `
+      <div class="card" style="background:var(--blush-soft);">
+        <i class="fa-solid fa-check" style="color:var(--berry);font-size:22px;"></i>
+        <div style="font-family:var(--font-display);font-size:18px;margin-top:8px;color:var(--ink);">Message sent</div>
+        <div style="font-family:var(--font-body);font-size:13.5px;color:var(--gray);margin-top:4px;">We'll get back to you within one business day.</div>
+      </div>
+    `;
+  });
+</script>
+</body>
+</html>

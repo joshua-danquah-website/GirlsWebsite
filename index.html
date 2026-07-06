@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Like Girly Stuffs — Fashion, Unapologetically Yours</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="home">
+
+<div id="navbar" class="navbar"></div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">New Season &middot; 15 fresh arrivals</div>
+        <h1>Fashion, unapologetically <em>yours.</em></h1>
+        <p>Clothing, shoes, bags, accessories, and beauty — curated for women who dress for themselves first. Browse the edit, add it to your bag, and check out in minutes.</p>
+        <div style="display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;">
+          <a href="shop.html" class="btn btn-primary">Shop the edit <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="about.html" class="btn btn-outline">Our story</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-n">15</div><div class="stat-l">curated pieces</div></div>
+          <div><div class="stat-n">4.7</div><div class="stat-l">avg. rating</div></div>
+          <div><div class="stat-n">5</div><div class="stat-l">categories</div></div>
+        </div>
+      </div>
+      <div class="tag-cluster" id="tagCluster"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="wrap" style="padding-top:56px;">
+    <div class="eyebrow">Shop by category</div>
+    <div class="cat-grid" id="categoryGrid"></div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="wrap" style="padding-top:64px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div class="eyebrow">Fan favorites</div>
+        <h2 style="font-family:var(--font-display);font-size:30px;margin-top:6px;color:var(--ink);">Featured products</h2>
+      </div>
+      <a href="shop.html" style="font-family:var(--font-body);font-weight:600;font-size:14px;color:var(--berry);display:flex;align-items:center;gap:4px;">
+        View all <i class="fa-solid fa-chevron-right" style="font-size:11px;"></i>
+      </a>
+    </div>
+    <div class="product-grid" id="featuredGrid"></div>
+  </section>
+
+  <!-- PROMISE STRIP -->
+  <section class="wrap" style="margin-top:72px;">
+    <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);" id="promiseGrid">
+      <div style="padding:26px 18px;border-right:1px solid var(--line);">
+        <div style="font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px;">Secure checkout</div>
+        <div style="font-family:var(--font-body);font-size:13.5px;color:var(--gray);line-height:1.5;">Your details stay protected from cart to confirmation.</div>
+      </div>
+      <div style="padding:26px 18px;border-right:1px solid var(--line);">
+        <div style="font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px;">Easy returns</div>
+        <div style="font-family:var(--font-body);font-size:13.5px;color:var(--gray);line-height:1.5;">Free 14-day returns on anything that isn't quite you.</div>
+      </div>
+      <div style="padding:26px 18px;">
+        <div style="font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px;">Track anytime</div>
+        <div style="font-family:var(--font-body);font-size:13.5px;color:var(--gray);line-height:1.5;">Follow every order from packing to your doorstep.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer" class="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  // Category strip
+  const catGrid = document.getElementById("categoryGrid");
+  CATEGORIES.forEach((c, i) => {
+    const [c1, c2] = PALETTES[i % PALETTES.length];
+    const div = document.createElement("a");
+    div.href = `shop.html?category=${c.id}`;
+    div.className = "cat-card";
+    div.style.background = `linear-gradient(150deg, ${c1}, ${c2})`;
+    div.innerHTML = `<i class="${c.icon}"></i><span>${c.name}</span>`;
+    catGrid.appendChild(div);
+  });
+
+  // Floating tag cluster (hero visual)
+  const positions = [
+    { top: "6%", left: "10%", rot: -8, cat: 0 },
+    { top: "20%", left: "48%", rot: 5, cat: 1 },
+    { top: "50%", left: "4%", rot: 4, cat: 3 },
+    { top: "56%", left: "52%", rot: -5, cat: 4 },
+  ];
+  const cluster = document.getElementById("tagCluster");
+  positions.forEach((p) => {
+    const [c1, c2] = PALETTES[p.cat];
+    const div = document.createElement("div");
+    div.className = "tag-floating";
+    div.style.top = p.top;
+    div.style.left = p.left;
+    div.style.transform = `rotate(${p.rot}deg)`;
+    div.style.background = `linear-gradient(150deg, ${c1}, ${c2})`;
+    div.innerHTML = `<i class="${CATEGORIES[p.cat].icon}"></i>`;
+    cluster.appendChild(div);
+  });
+
+  // Featured products (bestsellers) — loaded from the real catalogue
+  (async () => {
+    await Store.init();
+    const products = Store.getProducts();
+    const featured = products.filter((p) => p.tag === "Bestseller").slice(0, 4);
+    document.getElementById("featuredGrid").innerHTML = featured.map(productCardHtml).join("");
+  })();
+</script>
+</body>
+</html>
